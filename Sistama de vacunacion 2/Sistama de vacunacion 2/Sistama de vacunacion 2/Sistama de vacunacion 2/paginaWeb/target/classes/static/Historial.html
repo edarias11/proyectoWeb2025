@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Control e Historial de Vacunación</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #eef2f6;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav.nav {
+      background-color: #1e1e2f;
+      padding: 12px 30px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 8px 22px;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      transition: all 0.3s ease;
+    }
+
+    .nav-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(79, 172, 254, 0.6);
+    }
+
+    header {
+      background: linear-gradient(90deg, #007bff, #0056d2);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 1.8em;
+      font-weight: bold;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      display: none;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    form {
+      background-color: #f8faff;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #cfe2ff;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 20px;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056d2;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin-top: 20px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+
+    tr {
+      transition: transform 0.2s;
+    }
+
+    tr:hover {
+      transform: scale(1.01);
+      background-color: #f1f9ff;
+    }
+
+    .acciones button {
+      padding: 6px 12px;
+      margin: 0 2px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-editar { background-color: #ffc107; color: #333; }
+    .btn-editar:hover { background-color: #e0a800; }
+    .btn-eliminar { background-color: #dc3545; color: white; }
+    .btn-eliminar:hover { background-color: #b02a37; }
+
+    .mensaje {
+      margin-top: 15px;
+      color: green;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #777;
+      font-size: 0.9em;
+    }
+
+    .rol-box {
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    .rol-box button {
+      padding: 15px 30px;
+      font-size: 1.1em;
+      border-radius: 10px;
+      margin: 15px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-user { background-color: #007bff; color: white; }
+    .btn-admin { background-color: #28a745; color: white; }
+    .btn-user:hover { background-color: #0056d2; }
+    .btn-admin:hover { background-color: #1e7e34; }
+
+    .covid { background-color: #d1ecf1; }
+    .influenza { background-color: #f1f3d1; }
+    .hepatitis { background-color: #fcd1d1; }
+    .tetanus { background-color: #d1f3e0; }
+    .hpv { background-color: #f1d1f3; }
+    .otra { background-color: #e2e2e2; }
+  </style>
+</head>
+<body>
+  <!-- Menú -->
+  <nav class="nav">
+    <a href="/" class="nav-link"><i class="fa-solid fa-house"></i> Inicio</a>
+  </nav>
+
+  <header>Centro Nacional de Vacunación</header>
+
+  <!-- Selección de rol -->
+  <div class="rol-box" id="seleccionRol">
+    <h2>Seleccione su rol</h2>
+    <button class="btn-user" onclick="iniciarUsuario()">🧍 Empleado</button> 
+    <button class="btn-admin" onclick="iniciarAdmin()">🧑‍💼 Administrador</button>
+  </div>
+
+  <!-- Contenido principal -->
+  <main id="contenido">
+    <h2 id="tituloPrincipal">Registrar Nueva Vacuna</h2>
+
+    <form id="formVacuna">
+      <label for="nombre">Nombre de la vacuna:</label>
+      <input type="text" id="nombre" required>
+
+      <label for="tipo">Tipo:</label>
+      <select id="tipo" required>
+        <option value="">Seleccione...</option>
+        <option value="covid">COVID-19</option>
+        <option value="influenza">Influenza</option>
+        <option value="hepatitis">Hepatitis B</option>
+        <option value="tetanus">Tétanos</option>
+        <option value="hpv">HPV</option>
+        <option value="otra">Otra</option>
+      </select>
+
+      <label for="fecha">Fecha de aplicación:</label>
+      <input type="date" id="fecha" required>
+
+      <label for="lugar">EBAIS o Centro de salud:</label>
+      <input type="text" id="lugar" required>
+
+      <button type="submit">Registrar Vacuna</button>
+      <p id="confirmacion" class="mensaje"></p>
+    </form>
+
+    <h2>Historial de Vacunación</h2>
+    <table id="tablaHistorial">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Tipo</th>
+          <th>Fecha</th>
+          <th>Lugar</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="acciones" id="accionesAdmin">
+      <button id="descargarBtn">Descargar Historial</button>
+      <button id="borrarBtn">Borrar Todo</button>
+    </div>
+
+    <div class="footer">
+      &copy; 2025 Ministerio de Salud - Control Personal de Vacunas
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById("formVacuna");
+    const tabla = document.getElementById("tablaHistorial").querySelector("tbody");
+    const confirmacion = document.getElementById("confirmacion");
+    const descargarBtn = document.getElementById("descargarBtn");
+    const borrarBtn = document.getElementById("borrarBtn");
+    const accionesAdmin = document.getElementById("accionesAdmin");
+    const contenido = document.getElementById("contenido");
+    const seleccionRol = document.getElementById("seleccionRol");
+    const tituloPrincipal = document.getElementById("tituloPrincipal");
+
+    let historialVacunas = [];
+    let esAdmin = false;
+    let editIndex = null;
+
+    class Vacuna {
+      constructor(nombre, tipo, fecha, lugar) {
+        this.nombre = nombre;
+        this.tipo = tipo;
+        this.fecha = fecha;
+        this.lugar = lugar;
+      }
+    }
+
+    function iniciarUsuario() {
+      esAdmin = false;
+      seleccionRol.style.display = "none";
+      contenido.style.display = "block";
+      accionesAdmin.style.display = "none";
+      tituloPrincipal.textContent = "Registrar Nueva Vacuna (Usuario)";
+    }
+
+    function iniciarAdmin() {
+      const pass = prompt("Ingrese la contraseña del administrador:");
+      if (pass === "123") {
+        esAdmin = true;
+        seleccionRol.style.display = "none";
+        contenido.style.display = "block";
+        accionesAdmin.style.display = "flex";
+        tituloPrincipal.textContent = "Panel de Administración de Vacunas";
+      } else {
+        alert("Contraseña incorrecta. Acceso denegado.");
+      }
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById("nombre").value.trim();
+      const tipo = document.getElementById("tipo").value;
+      const fecha = document.getElementById("fecha").value;
+      const lugar = document.getElementById("lugar").value.trim();
+
+      if (!nombre || !tipo || !fecha || !lugar) return;
+
+      if (editIndex !== null) {
+        historialVacunas[editIndex] = new Vacuna(nombre, tipo, fecha, lugar);
+        editIndex = null;
+      } else {
+        historialVacunas.push(new Vacuna(nombre, tipo, fecha, lugar));
+      }
+
+      actualizarTabla();
+      form.reset();
+      confirmacion.textContent = "✅ Vacuna registrada correctamente.";
+      setTimeout(() => confirmacion.textContent = "", 3000);
+    });
+
+    function actualizarTabla() {
+      tabla.innerHTML = "";
+      historialVacunas.forEach((v, index) => {
+        const fila = document.createElement("tr");
+        fila.className = v.tipo;
+
+        let icono = '';
+        switch(v.tipo) {
+          case 'covid': icono = '<i class="fa-solid fa-virus-covid"></i>'; break;
+          case 'influenza': icono = '<i class="fa-solid fa-syringe"></i>'; break;
+          case 'hepatitis': icono = '<i class="fa-solid fa-capsules"></i>'; break;
+          case 'tetanus': icono = '<i class="fa-solid fa-shield-halved"></i>'; break;
+          case 'hpv': icono = '<i class="fa-solid fa-virus"></i>'; break;
+          default: icono = '<i class="fa-solid fa-notes-medical"></i>';
+        }
+
+        fila.innerHTML = `
+          <td>${icono} ${v.nombre}</td>
+          <td>${v.tipo.toUpperCase()}</td>
+          <td>${v.fecha}</td>
+          <td>${v.lugar}</td>
+          <td>
+            ${esAdmin ? `<button class="btn-editar" onclick="editarVacuna(${index})"><i class="fa-solid fa-pen"></i></button>
+            <button class="btn-eliminar" onclick="eliminarVacuna(${index})"><i class="fa-solid fa-trash"></i></button>` : ""}
+          </td>
+        `;
+        tabla.appendChild(fila);
+      });
+    }
+
+    function editarVacuna(index) {
+      const v = historialVacunas[index];
+      document.getElementById("nombre").value = v.nombre;
+      document.getElementById("tipo").value = v.tipo;
+      document.getElementById("fecha").value = v.fecha;
+      document.getElementById("lugar").value = v.lugar;
+      editIndex = index;
+    }
+
+    function eliminarVacuna(index) {
+      if (confirm("¿Desea eliminar esta vacuna?")) {
+        historialVacunas.splice(index, 1);
+        actualizarTabla();
+      }
+    }
+
+    descargarBtn.addEventListener("click", () => {
+      if (!esAdmin) return alert("Acceso denegado.");
+      if (historialVacunas.length === 0) return alert("No hay vacunas registradas.");
+
+      let contenidoTxt = "HISTORIAL DE VACUNACIÓN\n\n";
+      historialVacunas.forEach(v => {
+        contenidoTxt += `Vacuna: ${v.nombre}\nTipo: ${v.tipo}\nFecha: ${v.fecha}\nLugar: ${v.lugar}\n\n`;
+      });
+
+      const blob = new Blob([contenidoTxt], { type: "text/plain" });
+      const enlace = document.createElement("a");
+      enlace.href = URL.createObjectURL(blob);
+      enlace.download = "Historial_Vacunacion.txt";
+      enlace.click();
+    });
+
+    borrarBtn.addEventListener("click", () => {
+      if (!esAdmin) return alert("Acceso denegado.");
+      if (confirm("¿Desea borrar todo el historial de vacunación?")) {
+        historialVacunas = [];
+        actualizarTabla();
+      }
+    });
+  </script>
+</body>
+</html>

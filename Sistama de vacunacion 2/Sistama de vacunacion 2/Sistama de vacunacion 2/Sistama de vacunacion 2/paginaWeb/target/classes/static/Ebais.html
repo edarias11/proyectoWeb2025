@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Ebais</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f6;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(90deg, #007bff, #0056d2);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .nav {
+            background-color: #1e1e2f;
+            padding: 12px 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-link {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 8px 22px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f1f9ff;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>Centro Nacional de Vacunación</header>
+
+<!-- MENÚ CORREGIDO -->
+<nav class="nav">
+    <a href="/" class="nav-link">Inicio</a>
+</nav>
+
+<main>
+    <h2>Lista de EBAIS</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Provincia</th>
+                <th>Dirección</th>
+                <th>Horario</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>EBAIS San José Centro</td>
+                <td>San José</td>
+                <td>Avenida 2, Calles 5 y 7, Catedral</td>
+                <td>8:00 AM - 5:00 PM</td>
+            </tr>
+            <tr>
+                <td>EBAIS San Miguel</td>
+                <td>San José</td>
+                <td>San Miguel, Desamparados</td>
+                <td>8:00 AM - 5:00 PM</td>
+            </tr>
+            <tr>
+                <td>EBAIS Alajuela</td>
+                <td>Alajuela</td>
+                <td>Calle 3 Arroyo, Alajuela</td>
+                <td>7:00 AM - 4:00 PM</td>
+            </tr>
+            <tr>
+                <td>EBAIS San Rafael</td>
+                <td>Alajuela</td>
+                <td>Calle La Cañada, San Rafael</td>
+                <td>8:00 AM - 5:00 PM</td>
+            </tr>
+            <tr>
+                <td>EBAIS Cubujuquí</td>
+                <td>Heredia</td>
+                <td>Diagonal al Palacio de los Deportes</td>
+                <td>8:00 AM - 5:00 PM</td>
+            </tr>
+            <tr>
+                <td>EBAIS Occidental</td>
+                <td>Cartago</td>
+                <td>Avenida 1 del Comercio</td>
+                <td>8:00 AM - 5:00 PM</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="footer">
+        &copy; 2025 Ministerio de Salud - Sistema Nacional de Vacunas
+    </div>
+</main>
+
+</body>
+</html>

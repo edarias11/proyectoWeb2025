@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reporte de Inventario de Vacunas</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f5f7; margin: 0; }
+    nav { background-color: #28a745; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+    nav .titulo { color: white; font-size: 1.4em; font-weight: bold; }
+    nav a { color: white; text-decoration: none; font-size: 1.1em; font-weight: bold; display: flex; align-items: center; gap: 8px; }
+    nav a:hover { text-decoration: underline; }
+    main { max-width: 1000px; margin: 40px auto; padding: 25px; background: white; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+    h2 { text-align: center; color: #333; margin-bottom: 25px; }
+    button { background-color: #28a745; color: white; border: none; padding: 12px 25px; font-size: 1.1em; border-radius: 6px; cursor: pointer; margin: 0 10px 20px 10px; transition: 0.3s; }
+    button:hover { background-color: #1e7e34; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid #ddd; text-align: left; }
+    th { background-color: #28a745; color: white; }
+    tr:hover { background-color: #eefbf0; }
+    .mensaje { text-align: center; color: #777; font-style: italic; margin-top: 20px; }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="titulo">Clínica - Inventario de Vacunas</div>
+    <a href="/"><i class="fa-solid fa-house"></i> Inicio</a>
+  </nav>
+
+  <main>
+    <h2>Reporte de Disponibilidad de Vacunas</h2>
+
+    <div style="text-align:center;">
+      <button onclick="generarReporte()">Generar Reporte</button>
+      <button onclick="descargarReporte()" id="btnDescargar" style="display:none;">📥 Descargar Reporte</button>
+    </div>
+
+    <table id="tablaReporte" style="display:none;">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Tipo</th>
+          <th>Descripción</th>
+          <th>Cantidad</th>
+          <th>EBAIS</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <p id="mensaje" class="mensaje"></p>
+  </main>
+
+  <script>
+    const vacunas = [
+      { nombre: "Pfizer-BioNTech", tipo: "COVID-19", descripcion: "Vacuna de ARNm contra el virus SARS-CoV-2", cantidadDisponible: 120, ebais: "EBAIS San José Centro" },
+      { nombre: "AstraZeneca", tipo: "COVID-19", descripcion: "Vacuna de vector viral no replicante", cantidadDisponible: 80, ebais: "EBAIS Desamparados" },
+      { nombre: "Influvac", tipo: "Influenza", descripcion: "Vacuna trivalente contra la gripe estacional", cantidadDisponible: 200, ebais: "EBAIS Cartago Norte" },
+      { nombre: "Pentavalente", tipo: "Infantil", descripcion: "Protege contra difteria, tétanos, tos ferina, hepatitis B y Hib", cantidadDisponible: 150, ebais: "EBAIS Alajuelita" },
+      { nombre: "BCG", tipo: "Tuberculosis", descripcion: "Vacuna contra la tuberculosis en recién nacidos", cantidadDisponible: 75, ebais: "EBAIS San Pedro" },
+      { nombre: "HPV Gardasil", tipo: "Papiloma Humano", descripcion: "Protege contra el virus del papiloma humano", cantidadDisponible: 95, ebais: "EBAIS Escazú" }
+    ];
+
+    function generarReporte() {
+      const tabla = document.getElementById("tablaReporte");
+      const cuerpo = tabla.querySelector("tbody");
+      const mensaje = document.getElementById("mensaje");
+      const btnDescargar = document.getElementById("btnDescargar");
+
+      mensaje.textContent = "Generando reporte...";
+      cuerpo.innerHTML = "";
+      tabla.style.display = "none";
+      btnDescargar.style.display = "none";
+
+      setTimeout(() => {
+        if(vacunas.length === 0){
+          mensaje.textContent = "No hay vacunas registradas.";
+          return;
+        }
+
+        vacunas.forEach(v => {
+          const fila = document.createElement("tr");
+          fila.innerHTML = `
+            <td>${v.nombre}</td>
+            <td>${v.tipo}</td>
+            <td>${v.descripcion}</td>
+            <td>${v.cantidadDisponible}</td>
+            <td>${v.ebais}</td>
+          `;
+          cuerpo.appendChild(fila);
+        });
+
+        tabla.style.display = "table";
+        btnDescargar.style.display = "inline-block";
+        mensaje.textContent = "";
+      }, 500);
+    }
+
+    function descargarReporte() {
+      if(vacunas.length === 0) return;
+
+      // CSV con separador de punto y coma y columnas más separadas
+      let csv = "Nombre;Tipo;Descripción;Cantidad;EBAIS\n";
+      vacunas.forEach(v => {
+        csv += `"${v.nombre}";"${v.tipo}";"${v.descripcion}";"${v.cantidadDisponible}";"${v.ebais}"\n`;
+      });
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const enlace = document.createElement("a");
+      enlace.href = URL.createObjectURL(blob);
+      enlace.download = "Inventario_Vacunas.csv";
+      enlace.click();
+    }
+  </script>
+
+</body>
+</html>
+
